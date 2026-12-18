@@ -41,34 +41,161 @@ type SiteIconName =
   | "users";
 
 const SITE_ICON_CONTENT: Record<SiteIconName, ReactNode> = {
-  "arrow-right": <><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>,
-  award: <><circle cx="12" cy="8" r="6" /><path d="m8.2 13.5-1.2 8L12 19l5 2.5-1.2-8" /><path d="m9.5 8 1.7 1.7L14.8 6" /></>,
-  "badge-check": <><path d="M12 3 14.7 5l3.4.2.2 3.4L20 12l-1.7 3.4-.2 3.4-3.4.2L12 21l-3.4-2-3.4-.2-.2-3.4L3 12l2-3.4.2-3.4L8.6 5 12 3Z" /><path d="m9 12 2 2 4-4" /></>,
-  bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
-  "book-open": <><path d="M12 7v14" /><path d="M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 5 5 5 0 0 1 5-5h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z" /></>,
-  "book-open-check": <><path d="M12 7v14" /><path d="M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 5 5 5 0 0 1 5-5h3a1 1 0 0 1 1 1v8" /><path d="m16 19 2 2 4-4" /></>,
-  briefcase: <><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" /></>,
-  building: <><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3" /></>,
-  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></>,
+  "arrow-right": (
+    <>
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </>
+  ),
+  award: (
+    <>
+      <circle cx="12" cy="8" r="6" />
+      <path d="m8.2 13.5-1.2 8L12 19l5 2.5-1.2-8" />
+      <path d="m9.5 8 1.7 1.7L14.8 6" />
+    </>
+  ),
+  "badge-check": (
+    <>
+      <path d="M12 3 14.7 5l3.4.2.2 3.4L20 12l-1.7 3.4-.2 3.4-3.4.2L12 21l-3.4-2-3.4-.2-.2-3.4L3 12l2-3.4.2-3.4L8.6 5 12 3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+      <path d="M10 21h4" />
+    </>
+  ),
+  "book-open": (
+    <>
+      <path d="M12 7v14" />
+      <path d="M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 5 5 5 0 0 1 5-5h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z" />
+    </>
+  ),
+  "book-open-check": (
+    <>
+      <path d="M12 7v14" />
+      <path d="M3 18V5a1 1 0 0 1 1-1h3a5 5 0 0 1 5 5 5 5 0 0 1 5-5h3a1 1 0 0 1 1 1v8" />
+      <path d="m16 19 2 2 4-4" />
+    </>
+  ),
+  briefcase: (
+    <>
+      <rect x="3" y="7" width="18" height="14" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2" />
+    </>
+  ),
+  building: (
+    <>
+      <rect x="4" y="3" width="16" height="18" rx="1" />
+      <path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3" />
+    </>
+  ),
+  calendar: (
+    <>
+      <rect x="3" y="5" width="18" height="16" rx="2" />
+      <path d="M16 3v4M8 3v4M3 10h18" />
+    </>
+  ),
   check: <path d="m5 12 4 4L19 6" />,
-  "check-circle": <><circle cx="12" cy="12" r="10" /><path d="m8 12 3 3 5-6" /></>,
+  "check-circle": (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m8 12 3 3 5-6" />
+    </>
+  ),
   "chevron-down": <path d="m6 9 6 6 6-6" />,
   "circle-dashed": <circle cx="12" cy="12" r="9" strokeDasharray="4 4" />,
-  "clipboard-list": <><rect x="5" y="4" width="14" height="18" rx="2" /><path d="M9 4.5V3h6v1.5M9 10h6m-6 4h6m-6 4h3" /></>,
-  clock: <><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></>,
-  "file-text": <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8m-8 4h8" /></>,
-  "folder-open": <><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1H8a2 2 0 0 0-2 1l-3 7Z" /><path d="M6 11a2 2 0 0 1 2-1h13l-3 9H3Z" /></>,
-  "graduation-cap": <><path d="m22 10-10-5L2 10l10 5 10-5Z" /><path d="M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6" /></>,
-  "heart-pulse": <><path d="M20.8 8.8c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z" /><path d="M3.5 12h4l2-3 3 6 2-3h6" /></>,
-  landmark: <><path d="m3 10 9-7 9 7M4 10h16M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M2 19h20" /></>,
-  laptop: <><rect x="4" y="4" width="16" height="12" rx="2" /><path d="M2 20h20l-2-4H4l-2 4Z" /></>,
-  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
-  "map-pin": <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
-  "play-circle": <><circle cx="12" cy="12" r="10" /><path d="m10 8 6 4-6 4Z" /></>,
-  school: <><path d="m3 10 9-6 9 6-9 6-9-6Z" /><path d="M7 13v5c3 2 7 2 10 0v-5M21 10v6" /></>,
-  "shield-check": <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" /><path d="m9 12 2 2 4-4" /></>,
-  sparkles: <><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" /><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 3l.7 1.3L7 5l-1.3.7L5 7l-.7-1.3L3 5l1.3-.7L5 3Z" /></>,
-  users: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="10" cy="7" r="4" /><path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></>,
+  "clipboard-list": (
+    <>
+      <rect x="5" y="4" width="14" height="18" rx="2" />
+      <path d="M9 4.5V3h6v1.5M9 10h6m-6 4h6m-6 4h3" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </>
+  ),
+  "file-text": (
+    <>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+      <path d="M14 2v6h6M8 13h8m-8 4h8" />
+    </>
+  ),
+  "folder-open": (
+    <>
+      <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1H8a2 2 0 0 0-2 1l-3 7Z" />
+      <path d="M6 11a2 2 0 0 1 2-1h13l-3 9H3Z" />
+    </>
+  ),
+  "graduation-cap": (
+    <>
+      <path d="m22 10-10-5L2 10l10 5 10-5Z" />
+      <path d="M6 12v5c3 2.5 9 2.5 12 0v-5M22 10v6" />
+    </>
+  ),
+  "heart-pulse": (
+    <>
+      <path d="M20.8 8.8c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.8 2.8Z" />
+      <path d="M3.5 12h4l2-3 3 6 2-3h6" />
+    </>
+  ),
+  landmark: (
+    <>
+      <path d="m3 10 9-7 9 7M4 10h16M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M2 19h20" />
+    </>
+  ),
+  laptop: (
+    <>
+      <rect x="4" y="4" width="16" height="12" rx="2" />
+      <path d="M2 20h20l-2-4H4l-2 4Z" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>
+  ),
+  "map-pin": (
+    <>
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </>
+  ),
+  "play-circle": (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="m10 8 6 4-6 4Z" />
+    </>
+  ),
+  school: (
+    <>
+      <path d="m3 10 9-6 9 6-9 6-9-6Z" />
+      <path d="M7 13v5c3 2 7 2 10 0v-5M21 10v6" />
+    </>
+  ),
+  "shield-check": (
+    <>
+      <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  sparkles: (
+    <>
+      <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" />
+      <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 3l.7 1.3L7 5l-1.3.7L5 7l-.7-1.3L3 5l1.3-.7L5 3Z" />
+    </>
+  ),
+  users: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="10" cy="7" r="4" />
+      <path d="M20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+    </>
+  ),
 };
 
 function SiteIcon({
@@ -89,8 +216,7 @@ function SiteIcon({
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden="true"
-    >
+      aria-hidden="true">
       {SITE_ICON_CONTENT[name]}
     </svg>
   );
@@ -163,7 +289,8 @@ const FEATURES: { icon: SiteIconName; title: string; description: string }[] = [
   {
     icon: "badge-check",
     title: "Verified credentials",
-    description: "Institutional sign-in keeps every course, file and grade protected.",
+    description:
+      "Institutional sign-in keeps every course, file and grade protected.",
   },
 ];
 
@@ -186,7 +313,9 @@ type ProgrammeCard = {
   degrees: string[];
 };
 
-function facultyIcon(faculty: Pick<PublicFaculty, "code" | "name">): SiteIconName {
+function facultyIcon(
+  faculty: Pick<PublicFaculty, "code" | "name">,
+): SiteIconName {
   const key = `${faculty.code} ${faculty.name}`.toLowerCase();
   if (/comput|software|data|digital|ict|information/.test(key)) return "laptop";
   if (/engineer|technology|polytechnic/.test(key)) return "building";
@@ -201,7 +330,9 @@ function facultyIcon(faculty: Pick<PublicFaculty, "code" | "name">): SiteIconNam
 function catalogueCards(faculties: PublicFaculty[]): ProgrammeCard[] {
   return faculties.map((faculty) => {
     const departments = faculty.departments ?? [];
-    const programmes = departments.flatMap((department) => department.programmes ?? []);
+    const programmes = departments.flatMap(
+      (department) => department.programmes ?? [],
+    );
     const degreeNames = programmes.map((programme) => programme.name);
     const degrees = degreeNames.slice(0, 4);
     if (degreeNames.length > 4) {
@@ -268,8 +399,7 @@ const FAQS: { question: string; answer: ReactNode }[] = [
         Go to{" "}
         <a
           href={`${BLACKBOARD_URL.replace(/\/$/, "")}/forgot-password`}
-          className="text-primary font-medium hover:underline"
-        >
+          className="text-primary font-medium hover:underline">
           reset your password
         </a>{" "}
         or contact the ICT Service Desk if your account remains locked.
@@ -305,28 +435,36 @@ function ButtonLink({
   );
 }
 
-function GlassPanel({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {
+function GlassPanel({
+  className,
+  children,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
         "ring-primary/10 rounded-[1.75rem] border border-white/60 bg-white/80 shadow-[0_28px_60px_-30px_hsl(222_47%_22%/0.55)] ring-1 backdrop-blur-xl dark:border-white/10 dark:bg-slate-800/75 dark:shadow-[0_28px_60px_-28px_rgba(0,0,0,0.75)] dark:ring-white/5",
-        className
+        className,
       )}
-      {...props}
-    >
+      {...props}>
       {children}
     </div>
   );
 }
 
-function IconChip({ icon, className }: { icon: SiteIconName; className?: string }) {
+function IconChip({
+  icon,
+  className,
+}: {
+  icon: SiteIconName;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
         "bg-primary/10 text-primary ring-primary/15 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1",
-        className
-      )}
-    >
+        className,
+      )}>
       <SiteIcon name={icon} className="h-5 w-5" />
     </span>
   );
@@ -347,21 +485,29 @@ function SectionHeading({
 }) {
   return (
     <div
-      className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}
-    >
+      className={cn(
+        "max-w-2xl",
+        align === "center" && "mx-auto text-center",
+        className,
+      )}>
       <p
         className={cn(
           "text-primary flex items-center gap-2 text-[10px] font-semibold tracking-[0.2em] uppercase",
-          align === "center" && "justify-center"
-        )}
-      >
+          align === "center" && "justify-center",
+        )}>
         <span aria-hidden className="bg-primary/60 h-px w-6" />
         {eyebrow}
-        {align === "center" && <span aria-hidden className="bg-primary/60 h-px w-6" />}
+        {align === "center" && (
+          <span aria-hidden className="bg-primary/60 h-px w-6" />
+        )}
       </p>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+        {title}
+      </h2>
       {description && (
-        <p className="text-muted-foreground mt-4 text-base leading-7">{description}</p>
+        <p className="text-muted-foreground mt-4 text-base leading-7">
+          {description}
+        </p>
       )}
     </div>
   );
@@ -371,14 +517,12 @@ function LandingProductVisual() {
   return (
     <div
       aria-hidden
-      className="relative -mx-5 mt-8 min-w-0 lg:mx-auto lg:mt-0 lg:w-full lg:max-w-[34rem]"
-    >
+      className="relative -mx-5 mt-8 min-w-0 lg:mx-auto lg:mt-0 lg:w-full lg:max-w-[34rem]">
       {/* dashed orbit behind the cards — desktop only */}
       <svg
         className="text-primary/25 absolute top-1/2 left-1/2 hidden h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 lg:block"
         viewBox="0 0 400 400"
-        fill="none"
-      >
+        fill="none">
         <circle
           cx="200"
           cy="200"
@@ -423,10 +567,15 @@ function LandingProductVisual() {
           <ul className="mt-3 space-y-2">
             <li className="bg-success/5 flex items-center justify-between gap-2 rounded-lg px-2.5 py-2">
               <span className="flex items-center gap-2 text-[11px] font-medium">
-                <SiteIcon name="check-circle" className="text-success h-4 w-4" />
+                <SiteIcon
+                  name="check-circle"
+                  className="text-success h-4 w-4"
+                />
                 Introduction to DBMS
               </span>
-              <span className="text-success text-[10px] font-semibold">Done</span>
+              <span className="text-success text-[10px] font-semibold">
+                Done
+              </span>
             </li>
             <li className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2">
               <span className="flex items-center gap-2 text-[11px] font-medium">
@@ -439,7 +588,10 @@ function LandingProductVisual() {
             </li>
             <li className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2">
               <span className="flex items-center gap-2 text-[11px] font-medium">
-                <SiteIcon name="circle-dashed" className="text-muted-foreground h-4 w-4" />
+                <SiteIcon
+                  name="circle-dashed"
+                  className="text-muted-foreground h-4 w-4"
+                />
                 Normalization
               </span>
               <span className="text-muted-foreground text-[10px] font-semibold">
@@ -454,7 +606,10 @@ function LandingProductVisual() {
               <span>68%</span>
             </div>
             <div className="bg-muted mt-1.5 h-1.5 overflow-hidden rounded-full">
-              <div className="bg-primary h-full rounded-full" style={{ width: "68%" }} />
+              <div
+                className="bg-primary h-full rounded-full"
+                style={{ width: "68%" }}
+              />
             </div>
           </div>
         </div>
@@ -467,13 +622,18 @@ function LandingProductVisual() {
               3
             </span>
           </span>
-          <span className="text-[11px] font-semibold">3 new materials posted</span>
+          <span className="text-[11px] font-semibold">
+            3 new materials posted
+          </span>
         </div>
 
         {/* Card B — reading completion ring */}
         <div className="landing-float-slow ring-primary/10 w-[min(17rem,80vw)] shrink-0 snap-center rounded-2xl border border-white/60 bg-white/85 p-4 shadow-[0_28px_60px_-30px_hsl(222_47%_22%/0.55)] ring-1 backdrop-blur-xl lg:absolute lg:right-2 lg:bottom-0 lg:w-[17.5rem] dark:border-white/10 dark:bg-slate-800/75">
           <div className="flex items-center gap-3">
-            <svg viewBox="0 0 80 80" className="h-20 w-20 shrink-0" role="presentation">
+            <svg
+              viewBox="0 0 80 80"
+              className="h-20 w-20 shrink-0"
+              role="presentation">
               <circle
                 cx="40"
                 cy="40"
@@ -494,7 +654,12 @@ function LandingProductVisual() {
                 strokeDashoffset={2 * Math.PI * 31 * 0.1}
                 transform="rotate(-90 40 40)"
               />
-              <circle cx="40" cy="40" r="17.5" fill="hsl(var(--success) / 0.14)" />
+              <circle
+                cx="40"
+                cy="40"
+                r="17.5"
+                fill="hsl(var(--success) / 0.14)"
+              />
               <path
                 d="M33 40.5l5 5 9.5-11"
                 fill="none"
@@ -505,7 +670,9 @@ function LandingProductVisual() {
               />
             </svg>
             <div>
-              <p className="text-[13px] leading-5 font-semibold">Reading goal reached</p>
+              <p className="text-[13px] leading-5 font-semibold">
+                Reading goal reached
+              </p>
               <p className="text-muted-foreground mt-0.5 text-[10px]">
                 Introduction to DBMS · 90%
               </p>
@@ -521,7 +688,10 @@ function LandingProductVisual() {
 
         {/* Chip — required lesson */}
         <div className="landing-float border-primary/15 bg-primary/5 flex h-max w-max shrink-0 snap-center items-center gap-1.5 self-center rounded-full border py-1 pr-3 pl-2 backdrop-blur-sm lg:absolute lg:bottom-36 lg:left-2">
-          <SiteIcon name="book-open-check" className="text-primary h-3.5 w-3.5" />
+          <SiteIcon
+            name="book-open-check"
+            className="text-primary h-3.5 w-3.5"
+          />
           <span className="text-primary text-[10px] font-semibold">
             Required · 100% read
           </span>
@@ -552,8 +722,7 @@ export default async function HomePage() {
             <a
               href="#top"
               className="group flex min-w-0 items-center gap-2.5 outline-none"
-              aria-label={`${institutionName} — home`}
-            >
+              aria-label={`${institutionName} — home`}>
               <BrandMark size="md" logoUrl={institution.logoUrl} />
               <span className="min-w-0">
                 <span className="text-muted-foreground block truncate text-[10px] font-semibold tracking-[0.18em] uppercase">
@@ -565,13 +734,14 @@ export default async function HomePage() {
               </span>
             </a>
 
-            <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+            <nav
+              aria-label="Primary"
+              className="hidden items-center gap-1 lg:flex">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-muted-foreground hover:bg-surface hover:text-foreground rounded-md px-3 py-2 text-sm font-medium transition-colors"
-                >
+                  className="text-muted-foreground hover:bg-surface hover:text-foreground rounded-md px-3 py-2 text-sm font-medium transition-colors">
                   {link.label}
                 </a>
               ))}
@@ -580,8 +750,7 @@ export default async function HomePage() {
             <div className="hidden items-center gap-2 lg:flex">
               <a
                 href={BLACKBOARD_LOGIN_URL}
-                className="text-muted-foreground hover:text-foreground inline-flex h-9 items-center rounded-md px-3 text-sm font-medium transition-colors"
-              >
+                className="text-muted-foreground hover:text-foreground inline-flex h-9 items-center rounded-md px-3 text-sm font-medium transition-colors">
                 Sign in
               </a>
               <ButtonLink href={primaryHref} size="sm">
@@ -617,8 +786,7 @@ export default async function HomePage() {
                     className="absolute -bottom-2 left-0 w-full"
                     viewBox="0 0 220 12"
                     fill="none"
-                    preserveAspectRatio="none"
-                  >
+                    preserveAspectRatio="none">
                     <path
                       d="M4 8c60-5 150-5 212 0"
                       stroke="hsl(var(--primary))"
@@ -631,15 +799,18 @@ export default async function HomePage() {
               </h1>
 
               <p className="auth-rise auth-rise-delay-2 text-muted-foreground mt-5 max-w-md text-base leading-7">
-                From orientation to graduation, {institutionName} brings courses,
-                assessments, feedback, timetables and progress into one secure academic
-                home.
+                From orientation to graduation, {institutionName} brings
+                courses, assessments, feedback, timetables and progress into one
+                secure academic home.
               </p>
 
               <div className="auth-rise auth-rise-delay-2 mt-7 flex flex-wrap items-center gap-3">
                 <ButtonLink href={primaryHref} size="lg" className="group">
                   {primaryLabel}
-                  <SiteIcon name="arrow-right" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <SiteIcon
+                    name="arrow-right"
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
                 </ButtonLink>
                 <ButtonLink href="#programmes" variant="outline" size="lg">
                   Explore programmes
@@ -649,8 +820,7 @@ export default async function HomePage() {
               <div className="auth-rise auth-rise-delay-2 text-muted-foreground mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                 <a
                   href={`${BLACKBOARD_URL.replace(/\/$/, "")}/forgot-password`}
-                  className="hover:text-foreground transition-colors hover:underline"
-                >
+                  className="hover:text-foreground transition-colors hover:underline">
                   Forgot your credentials?
                 </a>
                 <span
@@ -659,8 +829,7 @@ export default async function HomePage() {
                 />
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors hover:underline"
-                >
+                  className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors hover:underline">
                   <SiteIcon name="mail" className="h-3.5 w-3.5" />
                   ICT support
                 </a>
@@ -670,8 +839,7 @@ export default async function HomePage() {
                 {TRUST.map((item) => (
                   <li
                     key={item}
-                    className="text-muted-foreground flex items-center gap-2 text-sm"
-                  >
+                    className="text-muted-foreground flex items-center gap-2 text-sm">
                     <span className="bg-success/15 flex h-4.5 w-4.5 items-center justify-center rounded-full">
                       <SiteIcon
                         name="check"
@@ -689,8 +857,7 @@ export default async function HomePage() {
                 {MOBILE_HIGHLIGHTS.map((item) => (
                   <span
                     key={item}
-                    className="text-muted-foreground border-border inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium"
-                  >
+                    className="text-muted-foreground border-border inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium">
                     <SiteIcon
                       name="check"
                       className="text-success h-3 w-3"
@@ -709,10 +876,14 @@ export default async function HomePage() {
         <section aria-label="University at a glance" className="mt-10">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {STATS.map((stat) => (
-              <GlassPanel key={stat.label} className="flex items-center gap-4 p-5">
+              <GlassPanel
+                key={stat.label}
+                className="flex items-center gap-4 p-5">
                 <IconChip icon={stat.icon} className="h-10 w-10 rounded-lg" />
                 <div>
-                  <p className="text-xl font-semibold tracking-tight">{stat.value}</p>
+                  <p className="text-xl font-semibold tracking-tight">
+                    {stat.value}
+                  </p>
                   <p className="text-muted-foreground mt-0.5 text-xs leading-5">
                     {stat.label}
                   </p>
@@ -748,8 +919,7 @@ export default async function HomePage() {
                       {programme.degrees.map((degree) => (
                         <li
                           key={degree}
-                          className="text-foreground/90 flex items-center gap-2 text-sm"
-                        >
+                          className="text-foreground/90 flex items-center gap-2 text-sm">
                           <SiteIcon
                             name="check"
                             className="text-success h-4 w-4 shrink-0"
@@ -765,8 +935,7 @@ export default async function HomePage() {
                       href="#admissions"
                       variant="outline"
                       size="sm"
-                      className="w-full"
-                    >
+                      className="w-full">
                       Explore admissions
                       <SiteIcon name="arrow-right" className="h-4 w-4" />
                     </ButtonLink>
@@ -775,13 +944,16 @@ export default async function HomePage() {
               ))
             ) : (
               <GlassPanel className="col-span-full p-8 text-center">
-                <SiteIcon name="graduation-cap" className="text-primary mx-auto h-8 w-8" />
+                <SiteIcon
+                  name="graduation-cap"
+                  className="text-primary mx-auto h-8 w-8"
+                />
                 <h3 className="mt-4 text-lg font-semibold tracking-tight">
                   Programme catalogue coming soon
                 </h3>
                 <p className="text-muted-foreground mx-auto mt-2 max-w-xl text-sm leading-6">
-                  Faculties and programmes will appear here once the university publishes
-                  them in the admin catalogue.
+                  Faculties and programmes will appear here once the university
+                  publishes them in the admin catalogue.
                 </p>
               </GlassPanel>
             )}
@@ -797,7 +969,10 @@ export default async function HomePage() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((feature) => (
               <GlassPanel key={feature.title} className="p-6">
-                <IconChip icon={feature.icon} className="h-10 w-10 rounded-lg" />
+                <IconChip
+                  icon={feature.icon}
+                  className="h-10 w-10 rounded-lg"
+                />
                 <h3 className="mt-4 text-base font-semibold tracking-tight">
                   {feature.title}
                 </h3>
@@ -824,8 +999,7 @@ export default async function HomePage() {
                     return (
                       <div
                         key={`${item.label}-${item.value}`}
-                        className="border-border/70 bg-surface/70 flex items-center gap-3 rounded-2xl border p-4"
-                      >
+                        className="border-border/70 bg-surface/70 flex items-center gap-3 rounded-2xl border p-4">
                         <span className="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
                           <SiteIcon name={Icon} className="h-5 w-5" />
                         </span>
@@ -845,7 +1019,8 @@ export default async function HomePage() {
                 </p>
               )}
               <div className="mt-7 flex flex-wrap gap-3">
-                <ButtonLink href={`mailto:${contactEmail}?subject=Admissions%20enquiry`}>
+                <ButtonLink
+                  href={`mailto:${contactEmail}?subject=Admissions%20enquiry`}>
                   {admissions.primaryLabel}
                 </ButtonLink>
                 <ButtonLink href="#faq" variant="outline">
@@ -899,8 +1074,7 @@ export default async function HomePage() {
               href={`mailto:${contactEmail}?subject=Media%20enquiry`}
               variant="outline"
               size="sm"
-              className="w-fit"
-            >
+              className="w-fit">
               Contact newsroom
             </ButtonLink>
           </div>
@@ -938,11 +1112,13 @@ export default async function HomePage() {
             {FAQS.map((faq) => (
               <details
                 key={faq.question}
-                className="group border-border/70 rounded-2xl border bg-white/80 shadow-[0_18px_40px_-28px_hsl(222_47%_22%/0.45)] backdrop-blur-xl dark:bg-slate-800/75"
-              >
+                className="group border-border/70 rounded-2xl border bg-white/80 shadow-[0_18px_40px_-28px_hsl(222_47%_22%/0.45)] backdrop-blur-xl dark:bg-slate-800/75">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <SiteIcon name="chevron-down" className="text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  <SiteIcon
+                    name="chevron-down"
+                    className="text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                  />
                 </summary>
                 <div className="text-muted-foreground px-5 pb-5 text-sm leading-6">
                   {faq.answer}
@@ -964,22 +1140,24 @@ export default async function HomePage() {
             />
             <div className="relative max-w-2xl">
               <p className="text-[10px] font-semibold tracking-[0.22em] text-white/65 uppercase">
-                <SiteIcon name="sparkles" className="mr-1.5 inline h-3.5 w-3.5" />
+                <SiteIcon
+                  name="sparkles"
+                  className="mr-1.5 inline h-3.5 w-3.5"
+                />
                 Your campus awaits
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
                 Ready to learn, assess and grow?
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
-                Sign in to continue your academic journey or contact the admissions team
-                to start a new one.
+                Sign in to continue your academic journey or contact the
+                admissions team to start a new one.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <ButtonLink
                   href={primaryHref}
                   size="lg"
-                  className="bg-white text-slate-900 hover:bg-white/90"
-                >
+                  className="bg-white text-slate-900 hover:bg-white/90">
                   Open Online Blackboard
                   <SiteIcon name="arrow-right" className="h-4 w-4" />
                 </ButtonLink>
@@ -987,8 +1165,7 @@ export default async function HomePage() {
                   href={`mailto:${contactEmail}`}
                   variant="outline"
                   size="lg"
-                  className="border-white/25 bg-white/5 text-white hover:border-white/40 hover:bg-white/10 hover:text-white"
-                >
+                  className="border-white/25 bg-white/5 text-white hover:border-white/40 hover:bg-white/10 hover:text-white">
                   Contact admissions
                 </ButtonLink>
               </div>
@@ -997,10 +1174,14 @@ export default async function HomePage() {
         </section>
 
         {/* Footer */}
-        <footer id="contact" className="border-border/60 mt-16 scroll-mt-24 border-t">
+        <footer
+          id="contact"
+          className="border-border/60 mt-16 scroll-mt-24 border-t">
           <div className="grid gap-10 py-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
             <div>
-              <a href="#top" className="flex w-fit items-center gap-2.5 outline-none">
+              <a
+                href="#top"
+                className="flex w-fit items-center gap-2.5 outline-none">
                 <BrandMark size="sm" logoUrl={institution.logoUrl} />
                 <span className="min-w-0">
                   <span className="text-muted-foreground block truncate text-[10px] font-semibold tracking-[0.18em] uppercase">
@@ -1018,8 +1199,7 @@ export default async function HomePage() {
               <div className="text-muted-foreground mt-5 space-y-2 text-sm">
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="hover:text-foreground flex items-center gap-2 transition-colors"
-                >
+                  className="hover:text-foreground flex items-center gap-2 transition-colors">
                   <SiteIcon name="mail" className="h-4 w-4" />
                   {contactEmail}
                 </a>
@@ -1037,14 +1217,15 @@ export default async function HomePage() {
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="hover:text-foreground transition-colors"
-                    >
+                      className="hover:text-foreground transition-colors">
                       {link.label}
                     </a>
                   </li>
                 ))}
                 <li>
-                  <a href={BLACKBOARD_URL} className="hover:text-foreground transition-colors">
+                  <a
+                    href={BLACKBOARD_URL}
+                    className="hover:text-foreground transition-colors">
                     Online Blackboard
                   </a>
                 </li>
@@ -1052,37 +1233,35 @@ export default async function HomePage() {
             </div>
 
             <div>
-              <h3 className="text-foreground text-sm font-semibold">Resources</h3>
+              <h3 className="text-foreground text-sm font-semibold">
+                Resources
+              </h3>
               <ul className="text-muted-foreground mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
                     href="#admissions"
-                    className="hover:text-foreground transition-colors"
-                  >
+                    className="hover:text-foreground transition-colors">
                     Academic calendar
                   </a>
                 </li>
                 <li>
                   <a
                     href="#programmes"
-                    className="hover:text-foreground transition-colors"
-                  >
+                    className="hover:text-foreground transition-colors">
                     Course catalogue
                   </a>
                 </li>
                 <li>
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="hover:text-foreground transition-colors"
-                  >
+                    className="hover:text-foreground transition-colors">
                     ICT support
                   </a>
                 </li>
                 <li>
                   <a
                     href={`${BLACKBOARD_URL.replace(/\/$/, "")}/forgot-password`}
-                    className="hover:text-foreground transition-colors"
-                  >
+                    className="hover:text-foreground transition-colors">
                     Reset password
                   </a>
                 </li>
@@ -1095,8 +1274,7 @@ export default async function HomePage() {
                 <p className="text-foreground font-medium">ICT Service Desk</p>
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="hover:text-foreground flex items-center gap-2 transition-colors"
-                >
+                  className="hover:text-foreground flex items-center gap-2 transition-colors">
                   <SiteIcon name="mail" className="h-4 w-4" />
                   {contactEmail}
                 </a>
@@ -1115,20 +1293,21 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href={BLACKBOARD_LOGIN_URL}
-                className="hover:text-foreground transition-colors hover:underline"
-              >
+                className="hover:text-foreground transition-colors hover:underline">
                 Online Blackboard
               </a>
               <span aria-hidden className="bg-border h-1 w-1 rounded-full" />
               <a
                 href={`${BLACKBOARD_URL.replace(/\/$/, "")}/forgot-password`}
-                className="hover:text-foreground transition-colors hover:underline"
-              >
+                className="hover:text-foreground transition-colors hover:underline">
                 Reset password
               </a>
               <span aria-hidden className="bg-border h-1 w-1 rounded-full" />
               <span className="inline-flex items-center gap-1">
-                <SiteIcon name="shield-check" className="text-success h-3.5 w-3.5" />
+                <SiteIcon
+                  name="shield-check"
+                  className="text-success h-3.5 w-3.5"
+                />
                 Secured sign-in
               </span>
             </div>

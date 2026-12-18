@@ -1,3 +1,5 @@
+import { fetchPublicJson } from "@/lib/public-api";
+
 export type PublicProgramme = {
   id: string;
   code: string;
@@ -24,3 +26,8 @@ export type PublicFaculty = {
 };
 
 export type PublicCatalogue = { faculties: PublicFaculty[] };
+
+export async function getPublicCatalogue(): Promise<PublicFaculty[]> {
+  const response = await fetchPublicJson<{ data?: PublicCatalogue }>("/public/catalogue/");
+  return response.data?.faculties ?? [];
+}
