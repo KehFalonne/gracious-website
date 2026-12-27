@@ -705,7 +705,7 @@ export default async function HomePage() {
   const { institution, admissions, faculties } = await getPublicHomeData();
 
   const institutionName = institution.name ?? "Gracious University";
-  const productName = "Official Website";
+  const productName = institution.productName ?? "Official Website";
   const contactEmail = institution.contactEmail ?? "info@university.edu";
   const programmeCards = catalogueCards(faculties);
   const primaryHref = BLACKBOARD_URL;
@@ -831,7 +831,7 @@ export default async function HomePage() {
                   href={`mailto:${contactEmail}`}
                   className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors hover:underline">
                   <SiteIcon name="mail" className="h-3.5 w-3.5" />
-                  ICT support
+                  Support Team
                 </a>
               </div>
 
@@ -1222,13 +1222,6 @@ export default async function HomePage() {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href={BLACKBOARD_URL}
-                    className="hover:text-foreground transition-colors">
-                    Online Blackboard
-                  </a>
-                </li>
               </ul>
             </div>
 
@@ -1251,13 +1244,7 @@ export default async function HomePage() {
                     Course catalogue
                   </a>
                 </li>
-                <li>
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    className="hover:text-foreground transition-colors">
-                    ICT support
-                  </a>
-                </li>
+
                 <li>
                   <a
                     href={`${BLACKBOARD_URL.replace(/\/$/, "")}/forgot-password`}
@@ -1280,7 +1267,7 @@ export default async function HomePage() {
                 </a>
                 <p className="flex items-center gap-2">
                   <SiteIcon name="clock" className="h-4 w-4" />
-                  Monday – Friday, 8:00 – 17:00
+                  Monday – Saturday, 8:00 – 21:00
                 </p>
               </div>
             </div>
@@ -1291,11 +1278,6 @@ export default async function HomePage() {
               © 2026 {institutionName} · {productName}
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={BLACKBOARD_LOGIN_URL}
-                className="hover:text-foreground transition-colors hover:underline">
-                Online Blackboard
-              </a>
               <span aria-hidden className="bg-border h-1 w-1 rounded-full" />
               <a
                 href={`${BLACKBOARD_URL.replace(/\/$/, "")}/forgot-password`}

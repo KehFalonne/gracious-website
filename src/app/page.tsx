@@ -21,14 +21,19 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [new URL("/og-image", siteUrl)],
   },
-  twitter: { card: "summary_large_image", title, description, images: [new URL("/og-image", siteUrl)] },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [new URL("/og-image", siteUrl)],
+  },
 };
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "CollegeOrUniversity",
   name: "Gracious University",
-  alternateName: "GU",
+  alternateName: "GRHIEX",
   description,
   url: siteUrl.toString(),
 };
